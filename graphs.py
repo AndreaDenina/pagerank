@@ -63,3 +63,14 @@ def random_graph(n, p, seed=0):
     Well connected when p is clearly larger than log(n) / n.
     """
     return communities([n], p, p, seed)
+
+def real_graph(path="data/web-Stanford.txt.gz"):
+    """Real graph from a SNAP edge list: one 'source target' pair per line."""
+
+    edges = np.loadtxt(path, dtype=int)  # skips the lines starting with '#'
+    
+    nodes, index = np.unique(edges, return_inverse=True)
+
+    source, target = index.reshape(-1, 2).T
+
+    return from_edges(source, target, len(nodes))
